@@ -1,15 +1,15 @@
-titre, annee, genre, note_user, commentaire
-It’s such a beautiful day, 2012, Surréalisme, ,
-Scream, 1996, Horreur, ,
-Friday the 13th, 1980, Horreur, ,
-Saw, 2004, Horreur, ,
-The Game, 1997, Thriller, ,
-The Matrix, 1999, Science-fiction, ,
-Gintama: The Final, 2021, Animation, ,
-Chainsaw Man - The Movie: Reze Arc, 2025, Animation, ,
-Demon Slayer: Infinity Castle, 2025, Animation, ,
-Pirates of the Caribbean: The Curse of the Black Pearl, 2003, Aventure, ,
-Avengers: Infinity War, 2018, Action, ,
-Avengers: Endgame, 2019, Action, ,
-Dune, 2021, Science-fiction, ,
-Dune: Part Two, 2024, Science-fiction, ,
+titre; annee; genre; note_user; commentaire
+It’s such a beautiful day; 2012; Surréalisme; ;
+Scream; 1996; Horreur; ;
+Friday the 13th; 1980; Horreur; ;
+Saw; 2004; Horreur; ;
+The Game; 1997; Thriller; ;
+The Matrix; 1999; Science-fiction; ;
+Gintama: The Final; 2021; Animation; ;
+Chainsaw Man - The Movie: Reze Arc; 2025; Animation; ;
+Demon Slayer: Infinity Castle; 2025; Animation; ;
+Pirates of the Caribbean: The Curse of the Black Pearl; 2003; Aventure; ;
+Avengers: Infinity War; 2018; Action; ;
+Avengers: Endgame; 2019; Action; ;
+Dune; 2021; Science-fiction; ;
+Dune: Part Two; 2024; Science-fiction; ;
