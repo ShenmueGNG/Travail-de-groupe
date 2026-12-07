@@ -1,28 +1,34 @@
 import csv
 
-with open(r"\\srv-app\loqmaniili$\Mes documents\Telechargements\Base de donnée film\user.csv", "r", newline="", encoding="utf-8") as i:
-    user = list(csv.DictReader(i, delimiter=","))
+with open("users.csv", encoding="utf-8") as f:
+    users = list(csv.DictReader(f, delimiter=";", skipinitialspace=True))               #Dans ces deux ligne j'appelles les fichier csv utilent quant a la creation du programme en lui meme
+
+with open("films.csv", encoding="utf-8") as f:
+    films = list(csv.DictReader(f, delimiter=";", skipinitialspace=True))               
 
 def note_oeuvre(pseudo, films, avis):
-    film = input("Quel film voulez-vous noter ?")
-    if film not in films:
-        print("Ce film est inexistant")
-    else:
-        demande=float(input("Quelle note voulez-vous attribuer à ce film"))
-        if demande < 1 or demande > 5:
-            print("La note doit être comprise entre 1 et 5")
-            return
-        if pseudo not in avis:
-            avis[pseudo][film] = {}
+    titre = input("Quel film voulez-vous noter ? ")                                   #Ici je crée une fonction qui donnera la note qu'un utilisateur a sur un film
+     
+    film_inexistant = False
+    for film in films:
+        if film["titre"] != titre:                                                     #Je vérifie explicitement si le film a bien été
+            film_inexistant = True
+            break
         else:
-            avis[pseudo][film] = demande
-            print("Vous avez attribué la note de", demande, "à", film,".")
+            demande=float(input("Quelle note voulez-vous attribuer à ce film"))         #Je demande quelle note je veux attribuer au film, puis je verifie que la note attribuée est comprise entre 1 et 5
+            if demande < 1 or demande > 5:
+                print("La note doit être comprise entre 1 et 5")
+                return
+            if pseudo not in avis:                                                       #Je prends en compte la possibilite que l'user n'a pas d'avis
+                avis[pseudo] = {}
+            else:
+                avis[pseudo] = demande
+                return ("Vous avez attribué la note de", demande, "à", film,".")
     
-    with open(r"\\srv-app\loqmaniili$\Mes documents\Telechargements\Base de donnée film\user.csv",
-            "w", newline="", encoding="utf-8") as f:
-        champs = ["pseudo", "film", "note"]
-        writer = csv.DictWriter(f, fieldnames=champs)
+    return ("Le film est inexistant")                                                  #Verifie le 
+
+with open("user.csv", "w", newline="", encoding="utf-8") as f:                       # je réécris completement le csv après le fonction suivant ce que note_oeuvre renvoie
+        champs = ["id_user", "pseudo", "identifiant", "admin" ]
+        writer = csv.DictWriter(f, fieldnames=champs, delimiter=";")
         writer.writeheader()
-        for pseudo, films in avis.items():
-            for film, note in films.items():
-                writer.writerow({"pseudo": pseudo, "film": film, "note": note})
+        writer.writerows(users)
