@@ -8,10 +8,13 @@ with open("filmss.csv", encoding="utf-8") as f:
 
 
 
+
+
+
 def gestion_catalogue(pseudo, mdp):
     a=False
     for i in range(len(users)):
-        if users[i]["pseudo"] == pseudo and users[i]["mdp"] == mdp:                                        # verification que le user et le mdp sont corrélés 
+        if users[i]["pseudo"] == pseudo and users[i]["mdp"] == mdp:
             a = True
             if users[i]["admin"] == "oui":
                 print("Vous possedez 3 choix :")
@@ -27,7 +30,7 @@ def gestion_catalogue(pseudo, mdp):
                         annee = input("Année de publication du film :")
                         genre = input("Le genre du film :")
                         films.append({"titre": titre,"annee": annee,"genre": genre,"note_user": "","commentaire": ""})
-                        with open("filmss.csv", "w", newline="", encoding="utf-8") as f:                       # je réécris le csv pour ajouter un  element dans le fichier csv
+                        with open("filmss.csv", "w", newline="", encoding="utf-8") as f:                       # je réécris completement le csv après le fonction suivant ce que note_oeuvre renvoie
                             colonne = ["titre", "annee", "genre", "note_user", "commentaire" ]
                             writer = csv.DictWriter(f, fieldnames=colonne, delimiter=";")
                             writer.writeheader()
@@ -41,11 +44,15 @@ def gestion_catalogue(pseudo, mdp):
                                 films[i]["annee"] = input("Nouvelle année : ")
                                 films[i]["genre"] = input("Nouveau genre : ")
                                 print("Film modifié.")
-                                with open("filmss.csv", "w", newline="", encoding="utf-8") as f:                       # je réécris le csv après avoir modififer un film
+                                with open("filmss.csv", "w", newline="", encoding="utf-8") as f:                       # je réécris completement le csv après le fonction suivant ce que note_oeuvre renvoie
                                     colonne = ["titre", "annee", "genre", "note_user", "commentaire" ]
                                     writer = csv.DictWriter(f, fieldnames=colonne, delimiter=";")
                                     writer.writeheader()
                                     writer.writerows(films)
+                            else:
+                                print("Le film est innexistant")
+                                print()
+                                gestion_catalogue(pseudo,mdp)
                         
                     elif choix == "3":
                         titre = str(input("Titre du film à supprimer : "))
@@ -59,17 +66,18 @@ def gestion_catalogue(pseudo, mdp):
                             print("Film supprimé.")
                         else:
                             print("Film introuvable.")
-                            return
+                            gestion_catalogue(pseudo,mdp)
                     if choix != "1" or "2" or "3":
-                        return "Reste dans le programme, ou...."                                             # Je propose 3 choix et lui il me fait autrement, nan mais sérieux quoi !?
+                        gestion_catalogue(pseudo,mdp)
+                        
                 
 
                 
             else:
-                return "Vous n'etes pas administrateur"                                                      #Si l'utilisateur n'est pas utilisateur il ne pourra pas toucher au programme
+                return "Vous n'etes pas administrateur"
                 
 
         
     if a == False:
-        return "Une erreur s'est produite"                                                                        #la valeur a est ce qui verifie si le pseudo et  le mdp sont bon
+        return "Une erreur s'est produite"                             #la valeur a est ce qui verifie si le pseudo et  le mdp sont bon
 
