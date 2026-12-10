@@ -72,6 +72,4 @@ def gestion_catalogue(pseudo, mdp):
         
     if a == False:
         return "Une erreur s'est produite"                                                                        #la valeur a est ce qui verifie si le pseudo et  le mdp sont bon
-                 
-            
-print(gestion_catalogue("EmmaMartin","M8Q1Z5R7"))
+
